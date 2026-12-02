@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command · Marketing · Website — 10 Layouts</title>
+<!--
+  XDS tokens used
+  Color   system.action #006C84 · system.actionHover #0E4E5D · neutral.labelPrimary/Secondary/Tertiary
+          neutral.pageBackground #F7F7F8 · neutral.containerBackground #FFF · neutral.containerTinted #E4E5E7
+          neutral.divider · green/blue/orange containerTinted for status chips · KW Red #CC0000
+  Type    Mulish 400/700/800 · fontSizeTitle32/24/20/16 · fontSizeText16/14/12/10
+  Space   8px base · Buttons 4px radius · shadow12 for raised cards
+  Extensions (flagged): dark applet theme values, oversized numerals in "Index" and "Ledger" (above Title32),
+  site thumbnails are generated placeholders, the control panel is a prototype tool and sits outside XDS.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,*{font-family:'Mulish',sans-serif}
+body{background:#ECEAE4;color:#282B33;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+svg{flex:none}
+
+/* ───────── Frame tokens (everything the controls drive) ───────── */
+.frame{
+  --accent:#006C84;--r:12px;--d:1;--fs:1;--hw:800;--cols:4;
+  --accent-text:var(--accent);
+  --page:#F7F7F8;--cbg:#FFFFFF;--tint:#E4E5E7;--l1:#282B33;--l2:#3D424D;--l3:#6C727E;--div:rgba(43,43,51,.1);
+  --cb:var(--div);--cs:none;
+  --t10:calc(10px*var(--fs));--t12:calc(12px*var(--fs));--t14:calc(14px*var(--fs));--t16:calc(16px*var(--fs));
+  --t20:calc(20px*var(--fs));--t24:calc(24px*var(--fs));--t32:calc(32px*var(--fs));
+  --s1:calc(4px*var(--d));--s2:calc(8px*var(--d));--s3:calc(12px*var(--d));--s4:calc(16px*var(--d));
+  --s6:calc(24px*var(--d));--s8:calc(32px*var(--d));--s12:calc(48px*var(--d));
+  --accent-tint:color-mix(in srgb,var(--accent) 10%,var(--cbg));
+  display:grid;grid-template-rows:56px 1fr;grid-template-columns:56px 1fr;color:var(--l1);background:var(--page);
+  font-size:var(--t14);line-height:1.43;overflow:hidden;
+}
+.frame[data-mode=dark]{--page:#17191F;--cbg:#22252D;--tint:#30343D;--l1:#F7F7F8;--l2:#D3D5DA;--l3:#9CA2AD;--div:rgba(255,255,255,.11);
+  --accent-text:color-mix(in srgb,var(--accent) 50%,#fff)}
+.frame[data-surface=flat]{--cb:transparent;--cs:none}
+.frame[data-surface=line]{--cb:var(--div);--cs:none}
+.frame[data-surface=lift]{--cb:transparent;--cs:0 4px 12px rgba(20,22,28,.10),0 0 1px rgba(20,22,28,.22)}
+.frame[data-img=mono] .thumb{filter:grayscale(1) contrast(1.05)}
+.frame[data-crm=off] .crm{display:none!important}
+
+/* ───────── Command shell ───────── */
+.top{grid-column:1/-1;background:#282B38;color:#fff;display:flex;align-items:center;gap:28px;padding-right:20px}
+.kw{width:56px;height:56px;background:#CC0000;display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.top .app{font-size:20px;font-weight:400;letter-spacing:.2px}.top .app.dim{opacity:.55}
+.top .sp{flex:1}
+.top .kwiq{display:flex;align-items:center;gap:6px;color:#4FD8F0;font-weight:700;font-size:12px}
+.top .ic{opacity:.9;display:grid}
+.top .me{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3}
+.top .me b{display:block;font-size:13px;font-weight:700}.top .me span{opacity:.75}
+.top .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f4d58d,#c98b2b);display:grid;place-items:center;font-size:15px}
+.rail{background:var(--cbg);border-right:1px solid var(--div);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:2px}
+.rail i{width:56px;height:40px;display:grid;place-items:center;color:var(--l2);position:relative}
+.rail i.on{color:var(--accent-text)}.rail i.on::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:var(--accent-text);border-radius:0 3px 3px 0}
+.applet{display:flex;flex-direction:column;min-width:0;min-height:0}
+.subnav{background:var(--cbg);border-bottom:1px solid var(--div);display:flex;align-items:stretch;gap:24px;padding:0 24px;height:56px;flex:none}
+.subnav h2{font-size:22px;font-weight:800;align-self:center;margin-right:8px}
+.subnav a{display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--l2);border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.subnav a.on{color:var(--accent-text);border-bottom-color:var(--accent-text);font-weight:700}
+.content{flex:1;overflow:auto;padding:var(--s8);min-height:0}
+
+/* ───────── Shared pieces ───────── */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:var(--s6)}
+h1{font-size:var(--t24);line-height:1.33;font-weight:var(--hw);letter-spacing:-.01em}
+h3{font-size:var(--t16);line-height:1.25;font-weight:var(--hw)}
+.sub{color:var(--l3);font-size:var(--t14)}
+.eyebrow{font-size:var(--t10);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--l3)}
+.row{display:flex;align-items:center;gap:var(--s2)}.grow{flex:1;min-width:0}
+.card{background:var(--cbg);border-radius:var(--r);border:1px solid var(--cb);box-shadow:var(--cs)}
+.t12{font-size:var(--t12);line-height:1.33}.l3{color:var(--l3)}.b7{font-weight:700}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:var(--t10);font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-live{background:#D6F2DF;color:#026E24}.st-draft{background:#E4E5E7;color:#3D424D}.st-sched{background:#D9EFFF;color:#0F5EAD}.st-fix{background:#FEDFCF;color:#A73B06}
+.filters{display:flex;gap:8px;margin-bottom:var(--s6);flex-wrap:wrap}
+.filters span{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--div);display:inline-flex;align-items:center;font-size:var(--t12);font-weight:700;color:var(--l2);background:var(--cbg)}
+.filters span.on{background:var(--l1);color:var(--page);border-color:transparent}
+.search{height:40px;border:1px solid var(--div);border-radius:4px;background:var(--cbg);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--l3);font-size:var(--t14);min-width:220px}
+.crmtag{display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:var(--t12);font-weight:700}
+.more{color:var(--l3);display:grid;place-items:center;width:28px;height:28px;border-radius:4px}
+.b:hover{filter:brightness(.92)}
+
+/* generated site thumbnail */
+.thumb{--h:190;aspect-ratio:16/10;background:hsl(var(--h) 30% 97%);border-radius:calc(var(--r)*.55);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--div);flex:none;width:100%}
+.thumb .tb{height:9%;display:flex;align-items:center;gap:2.5%;padding:0 4%;background:#fff}
+.thumb .tb i{height:38%;aspect-ratio:1;border-radius:50%;background:hsl(var(--h) 12% 82%)}
+.thumb .hero{flex:1.5;background:linear-gradient(135deg,hsl(var(--h) 42% 44%),hsl(calc(var(--h) + 28) 48% 70%));padding:7% 8%;display:flex;flex-direction:column;gap:7%;justify-content:center;position:relative}
+.thumb .hero b{width:52%;height:13%;background:#fff;border-radius:2px}
+.thumb .hero s{width:36%;height:7%;background:#fff;opacity:.65;border-radius:2px}
+.thumb .hero em{width:20%;height:15%;background:#fff;border-radius:2px;margin-top:2%}
+.thumb.form .hero::after{content:"";position:absolute;right:7%;top:14%;bottom:14%;width:30%;background:#fff;border-radius:3px;opacity:.95}
+.thumb .cols{flex:1;display:flex;gap:4%;padding:5% 8%}
+.thumb .cols u{flex:1;background:hsl(var(--h) 22% 89%);border-radius:2px}
+
+/* 01 Gallery */
+.g1{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--s4)}
+.g1 .card{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3)}
+.g1 .new{border:1.5px dashed color-mix(in srgb,var(--accent-text) 55%,transparent);background:var(--accent-tint);box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--accent-text);min-height:200px;gap:var(--s2)}
+.g1 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:var(--s2);border-top:1px solid var(--div)}
+
+/* 02 Ledger */
+.band{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:var(--s6);overflow:hidden}
+.band>div{padding:var(--s6);border-right:1px solid var(--div)}.band>div:last-child{border:none}
+.big{font-size:calc(44px*var(--fs));line-height:1;font-weight:var(--hw);letter-spacing:-.03em;margin:6px 0 4px}
+table{width:100%;border-collapse:collapse}
+th{font-size:var(--t10);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--l3);text-align:left;padding:var(--s3) var(--s4);border-bottom:1px solid var(--div)}
+td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--div);vertical-align:middle;font-size:var(--t14)}
+tr:last-child td{border-bottom:none}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.l2 .thumb{width:64px}
+
+/* 03 Split */
+.split{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:var(--s6);align-items:start}
+.split .list{padding:var(--s2);display:flex;flex-direction:column}
+.split .item{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);border-radius:calc(var(--r)*.6);cursor:pointer}
+.split .item .thumb{width:56px}
+.split .item.on{background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent-text)}
+.split .grp{padding:var(--s3) var(--s3) var(--s1)}
+.split .det{padding:var(--s8);display:flex;flex-direction:column;gap:var(--s6)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.kpis>div{padding:var(--s4);background:var(--page);border-radius:calc(var(--r)*.6)}
+.kpis .n{font-size:var(--t24);font-weight:var(--hw);line-height:1.2}
+.ppl{display:flex;flex-direction:column}
+.ppl>div{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--div)}
+.ini{width:32px;height:32px;border-radius:50%;background:var(--accent-tint);color:var(--accent-text);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+
+/* 04 Flagship */
+.flag{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--s8);padding:var(--s8);align-items:center;margin-bottom:var(--s8)}
+.flag .name{font-size:var(--t32);line-height:1.25;font-weight:var(--hw);letter-spacing:-.02em;margin:var(--s2) 0}
+.flag .nums{display:flex;gap:var(--s8);margin:var(--s6) 0}
+.flag .nums b{display:block;font-size:var(--t24);font-weight:var(--hw)}
+
+/* 05 Command */
+.cmd{max-width:760px;margin:var(--s8) auto var(--s12);text-align:center}
+.cmd h1{font-size:var(--t32);margin-bottom:var(--s6)}
+.prompt{display:flex;align-items:center;gap:12px;height:64px;padding:0 12px 0 20px;border-radius:var(--r);background:var(--cbg);border:1.5px solid var(--accent-text);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent);color:var(--l3);font-size:var(--t16);text-align:left;cursor:text}
+.kbd{font-size:11px;font-weight:700;border:1px solid var(--div);border-radius:4px;padding:2px 6px;color:var(--l3);background:var(--page)}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:var(--s4)}
+.sugs span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--cbg);border:1px solid var(--div);font-size:var(--t12);font-weight:700;color:var(--l2);cursor:pointer}
+.sugs span svg{color:var(--accent-text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s8)}
+.line{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--div)}
+.line .thumb{width:72px}
+
+/* 06 Board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);align-items:start}
+.colm{background:color-mix(in srgb,var(--tint) 45%,transparent);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3)}
+.colm>header{display:flex;align-items:center;justify-content:space-between;padding:var(--s1) var(--s1) 0}
+.colm .card{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.cnt{font-size:var(--t12);font-weight:800;color:var(--l3)}
+
+/* 07 Bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.bento .card{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.bento .a{grid-column:span 2;grid-row:span 2;padding:var(--s6);gap:var(--s4)}
+.bento .mk{background:var(--accent);color:#fff;border-color:transparent;justify-content:space-between;cursor:pointer}
+.bento .mk h3{font-size:var(--t20);color:#fff}
+.bento .wide{grid-column:span 2}
+
+/* 08 Index */
+.idx h1{font-size:calc(64px*var(--fs));line-height:1;letter-spacing:-.04em}
+.idx .ph{align-items:flex-end;margin-bottom:var(--s8)}
+.irow{display:grid;grid-template-columns:48px minmax(0,1fr) 150px 120px 90px 90px;align-items:center;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--div);position:relative;cursor:pointer}
+.irow:last-child{border-bottom:1px solid var(--div)}
+.irow .nm{font-size:var(--t24);line-height:1.25;font-weight:var(--hw);letter-spacing:-.02em}
+.irow .no{font-size:var(--t12);font-weight:800;color:var(--l3);font-variant-numeric:tabular-nums}
+.irow .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.irow .thumb{position:absolute;right:400px;top:50%;width:200px;transform:translateY(-50%) rotate(-2deg);opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 12px 32px rgba(20,22,28,.25);z-index:2}
+.irow:hover .thumb{opacity:1}.irow:hover .nm{color:var(--accent-text)}
+
+/* 09 Funnel */
+.fun{display:flex;gap:var(--s6);align-items:flex-start}
+.fun .left{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.fun .right{width:320px;flex:none;padding:var(--s6)}
+.frow{display:grid;grid-template-columns:88px minmax(0,1.2fr) minmax(0,1.5fr);gap:var(--s4);align-items:center;padding:var(--s3) var(--s4)}
+.flow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:var(--t12)}
+.bar{height:6px;border-radius:3px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent-text);border-radius:3px}
+.dest{grid-column:1/-1;display:flex;align-items:center;gap:6px}
+
+/* 10 Launchpad */
+.tpl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-bottom:var(--s12)}
+.tpl .card{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);cursor:pointer}
+.tpl .art{aspect-ratio:16/9;border-radius:calc(var(--r)*.55);background:var(--accent-tint);color:var(--accent-text);display:grid;place-items:center;margin-bottom:var(--s2)}
+.tpl .card:first-child .art{background:var(--accent);color:#fff}
+.g10{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--s3)}
+.g10 .card{display:flex;gap:var(--s3);align-items:center;padding:var(--s3)}
+.g10 .thumb{width:88px}
+
+/* ───────── Gallery (index of iterations) ───────── */
+#gallery{padding:56px clamp(24px,5vw,72px) 96px;max-width:1680px;margin:0 auto}
+#gallery header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+#gallery h1{font-size:44px;line-height:1.05;letter-spacing:-.03em;font-weight:800;color:#1f1f1d}
+#gallery p{color:#6b6a65;font-size:15px;max-width:560px;margin-top:10px;line-height:1.5}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
+.gcard{cursor:pointer;display:block;outline:none}
+.mini{aspect-ratio:1280/800;overflow:hidden;position:relative;border-radius:10px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(40,38,30,.12);transition:transform .2s,box-shadow .2s}
+.gcard:hover .mini,.gcard:focus-visible .mini{transform:translateY(-4px);box-shadow:0 0 0 2px #00897B,0 18px 40px rgba(40,38,30,.18)}
+.mini .frame{width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--k,.3));pointer-events:none}
+.gmeta{display:flex;gap:14px;padding:14px 2px 0;align-items:baseline}
+.gmeta b{font-size:12px;font-weight:800;color:#00897B;font-variant-numeric:tabular-nums}
+.gmeta strong{font-size:16px;font-weight:800;color:#1f1f1d}
+.gmeta span{font-size:13px;color:#6b6a65;display:block;margin-top:2px}
+
+/* ───────── Detail + Rams-style control unit ───────── */
+#detail{display:none;height:100vh}
+body.d #detail{display:flex}body.d #gallery{display:none}
+#detail>.frame{flex:1;min-width:0;height:100vh}
+.rams{--ctl:#00897B;width:300px;flex:none;height:100vh;overflow:auto;background:#ECEAE4;color:#262624;border-left:1px solid #cfccc3;padding:20px 20px 28px;display:flex;flex-direction:column;gap:22px;
+  box-shadow:inset 1px 0 0 #f7f6f2}
+body.hide .rams{display:none}
+.rams .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.rams .model{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7b7972}
+.rams .ttl{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.rams .ttl small{display:block;font-size:12px;font-weight:600;color:#6b6a65;letter-spacing:0;margin-top:4px;line-height:1.4}
+.grille{width:54px;height:54px;border-radius:50%;background:radial-gradient(#3a3935 1.3px,transparent 1.6px) 0 0/7px 7px;flex:none;opacity:.8}
+.nav3{display:grid;grid-template-columns:44px 1fr 44px;gap:8px}
+.pb{height:44px;border-radius:22px;background:linear-gradient(#fbfaf7,#dedbd3);box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(0,0,0,.22),0 0 0 1px #c5c2b9;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#262624}
+.pb:active{box-shadow:0 1px 2px rgba(0,0,0,.25) inset,0 0 0 1px #c5c2b9;transform:translateY(1px)}
+.pb:focus-visible,.knob:focus-visible,.seg button:focus-visible,.sw button:focus-visible{outline:2px solid var(--ctl);outline-offset:3px}
+.rule{height:1px;background:#cfccc3;box-shadow:0 1px 0 #f7f6f2}
+.lbl{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6b6a65}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px}
+.kn{display:flex;flex-direction:column;align-items:center;gap:8px}
+.kn.off{opacity:.35;pointer-events:none}
+.knob{width:84px;height:84px;position:relative;display:grid;place-items:center;border-radius:50%;touch-action:none;cursor:ns-resize}
+.knob::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -135.7deg,#77756e 0 1.4deg,transparent 1.4deg 27deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87%),conic-gradient(from -137deg,#000 274deg,transparent 0);-webkit-mask-composite:source-in;
+  mask:radial-gradient(closest-side,transparent 86%,#000 87%),conic-gradient(from -137deg,#000 274deg,transparent 0);mask-composite:intersect}
+.dial{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#fdfcf9,#d8d5cc);box-shadow:0 1px 0 #fff inset,0 3px 6px rgba(0,0,0,.28),0 0 0 1px #bdbab1;transform:rotate(var(--a,0deg));position:relative}
+.dial::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ctl)}
+.kn output{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:#262624}
+.ctl{display:flex;flex-direction:column;gap:9px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#d9d6cd;border-radius:8px;padding:3px;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.seg button{height:30px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b6a65;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button::before{content:"";width:5px;height:5px;border-radius:50%;background:#b3b0a7}
+.seg button.on{background:linear-gradient(#fdfcf9,#e6e3db);color:#262624;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seg button.on::before{background:var(--ctl);box-shadow:0 0 0 2px color-mix(in srgb,var(--ctl) 25%,transparent)}
+.sw{display:flex;gap:12px}
+.sw button{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 2px 3px rgba(0,0,0,.3)}
+.sw button.on{box-shadow:0 0 0 3px #ECEAE4,0 0 0 5px var(--c)}
+.rams .ft{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rams .hint{font-size:10px;color:#7b7972;line-height:1.5}
+#show{position:fixed;right:16px;bottom:16px;z-index:5;padding:0 18px;display:none}body.d.hide #show{display:grid}
+
+/* ───────── Command palette + toast ───────── */
+#pal{position:fixed;inset:0;background:rgba(43,43,51,.6);display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:20}
+#pal.on{display:flex}
+#pal .box{width:min(640px,92vw);background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.32);overflow:hidden}
+#pal .in{display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;border-bottom:1px solid rgba(43,43,51,.1);color:#006C84}
+#pal input{flex:1;border:none;outline:none;font-size:16px;color:#282B33;background:none}
+#pal ul{list-style:none;max-height:360px;overflow:auto;padding:8px}
+#pal li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;color:#282B33;cursor:pointer}
+#pal li.on{background:#006C8419}#pal li svg{color:#006C84}
+#pal li small{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6C727E;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#282B33;color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:30;max-width:80vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<main id="gallery">
+  <header>
+    <div>
+      <h1>Marketing · Website<br>10 Layouts</h1>
+      <p>Ten ways to give agents one home for their agent site and standalone pages, each with Command’s CRM data layered in. Select a layout to open it and tune it with the controls.</p>
+    </div>
+  </header>
+  <div class="gl" id="gl"></div>
+</main>
+
+<div id="detail">
+  <div class="frame" id="frame"></div>
+  <aside class="rams" aria-label="Layout controls">
+    <div class="hd">
+      <div>
+        <div class="model">KW · Layout Control · T10</div>
+        <div class="ttl" id="ttl"></div>
+      </div>
+      <div class="grille" aria-hidden="true"></div>
+    </div>
+    <div class="nav3">
+      <button class="pb" id="prev" aria-label="Previous layout">←</button>
+      <button class="pb" id="all">All Layouts</button>
+      <button class="pb" id="next" aria-label="Next layout">→</button>
+    </div>
+    <div class="rule"></div>
+    <div class="knobs" id="knobs"></div>
+    <div class="rule"></div>
+    <div id="segs" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div class="ft">
+      <button class="pb" id="reset">Reset</button>
+      <button class="pb" id="copy">Copy Tokens</button>
+      <button class="pb" id="hide" style="grid-column:1/-1">Hide Controls</button>
+      <p class="hint" style="grid-column:1/-1">Drag a dial up or down, or use arrow keys. Double-click to reset it. <b>[</b> <b>]</b> switch layouts · <b>⌘K</b> opens commands · <b>Esc</b> goes back.</p>
+    </div>
+  </aside>
+</div>
+<button class="pb" id="show">Show Controls</button>
+
+<div id="pal"><div class="box">
+  <div class="in"><span id="palic"></span><input id="palin" placeholder="Search or tell Command what to build" autocomplete="off"></div>
+  <ul id="pallist"></ul>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ───────── icons ───────── */
+const P={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+user:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5"/>',
+tasks:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12h3M4 18h3"/>',
+sliders:'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="17" r="2" fill="currentColor"/>',
+pin:'<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+mega:'<path d="M4 10v4h3l8 4V6l-8 4H4zM18 9a4 4 0 0 1 0 6M8 14v5h3v-3.500"/>',
+chart:'<path d="M5 20v-9M10 20V5M15 20v-7M20 20V8"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+layers:'<path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/>',
+spark:'<path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800zM19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17h.01"/>',
+bell:'<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+store:'<path d="M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+more:'<circle cx="5" cy="12" r="1.600" fill="currentColor"/><circle cx="12" cy="12" r="1.600" fill="currentColor"/><circle cx="19" cy="12" r="1.600" fill="currentColor"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+key:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/>'
+};
+const svg=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* ───────── data ───────── */
+const SITES=[
+ {name:'Nina Royals Real Estate',type:'Agent Site',url:'ninaroyals.kw.com',st:'live',visits:4210,leads:38,ed:'2h ago',h:190,to:'Buyer Nurture SmartPlan'},
+ {name:'1204 Elmwood Ave',type:'Listing Page',url:'ninaroyals.kw.com/1204-elmwood',st:'live',visits:1284,leads:12,ed:'Yesterday',h:28,to:'Listing · $685,000'},
+ {name:'What’s Your Home Worth?',type:'Landing Page',url:'ninaroyals.kw.com/home-value',st:'live',visits:962,leads:27,ed:'3d ago',h:150,form:1,to:'Seller Leads tag'},
+ {name:'Open House · 88 Juniper Ct',type:'Open House Page',url:'ninaroyals.kw.com/88-juniper',st:'sched',visits:0,leads:0,ed:'Today',h:262,form:1,to:'Open House Follow-Up SmartPlan'},
+ {name:'Travis Heights Guide',type:'Neighborhood Page',url:'ninaroyals.kw.com/travis-heights',st:'live',visits:731,leads:9,ed:'1w ago',h:95,to:'Austin Buyers tag'},
+ {name:'First-Time Buyer Guide',type:'Landing Page',url:'Not published',st:'draft',visits:0,leads:0,ed:'4d ago',h:215,form:1,to:'Not connected'},
+ {name:'Royals Realtors Team',type:'Team Site',url:'royalsrealtors.kw.com',st:'live',visits:2046,leads:21,ed:'2w ago',h:340,to:'Team Lead Routing'},
+ {name:'Spring Market Report',type:'Landing Page',url:'Not published',st:'draft',visits:0,leads:0,ed:'5d ago',h:48,to:'Not connected'},
+ {name:'312 Barton Hills Dr',type:'Listing Page',url:'ninaroyals.kw.com/312-barton-hills',st:'fix',visits:418,leads:4,ed:'3w ago',h:8,to:'Listing · Sold'}
+];
+const ST={live:'Live',draft:'Draft',sched:'Scheduled',fix:'Needs Update'};
+const LEADS=[
+ {n:'Marcus Bell',s:1,w:'12m ago',a:'Requested a showing'},
+ {n:'Priya Raman',s:2,w:'1h ago',a:'Asked for a home valuation'},
+ {n:'Dana Whitfield',s:0,w:'3h ago',a:'Saved 4 homes'},
+ {n:'Luis Ortega',s:4,w:'Yesterday',a:'Downloaded the guide'},
+ {n:'Hannah Cho',s:6,w:'Yesterday',a:'Sent a message'},
+ {n:'Theo Banks',s:2,w:'2d ago',a:'Asked for a home valuation'}
+];
+const CMDS=[
+ ['key','Create a listing page for 1204 Elmwood Ave','Listings'],
+ ['cal','Create an open house page for 88 Juniper Ct, Sat 1–3 PM','Opportunities'],
+ ['doc','Create a landing page for the Seller Leads tag (142 contacts)','Contacts'],
+ ['user','Show contacts captured by What’s Your Home Worth?','Contacts'],
+ ['link','Add new website leads to Buyer Nurture','SmartPlans'],
+ ['mega','Email Travis Heights Guide to Austin Buyers','Marketing'],
+ ['edit','Edit Nina Royals Real Estate','Websites'],
+ ['globe','Create a new agent site','Websites']
+];
+const num=n=>n.toLocaleString('en-US');
+const tot=k=>SITES.reduce((a,s)=>a+s[k],0);
+
+/* ───────── shared renderers ───────── */
+const BS={
+ block:"background:var(--accent);color:#FFFFFF;border:none;border-radius:4px;font-family:'Mulish',sans-serif;font-size:var(--t14);font-weight:700;padding:0 20px;height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;",
+ bordered:"background:transparent;color:var(--accent-text);border:1.500px solid var(--accent-text);border-radius:4px;font-family:'Mulish',sans-serif;font-size:var(--t14);font-weight:700;padding:0 20px;height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;",
+ link:"background:none;border:none;color:var(--accent-text);border-radius:0;font-family:'Mulish',sans-serif;font-size:var(--t14);font-weight:700;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"
+};
+const btn=(t,k='block',ic='',msg='This opens the site builder in the full product')=>`<button class="b" data-toast="${msg}" style="${BS[k]}">${ic?svg(ic,16):''}${t}</button>`;
+const thumb=s=>`<div class="thumb${s.form?' form':''}" style="--h:${s.h}"><div class="tb"><i></i><i></i><i></i></div><div class="hero"><b></b><s></s><em></em></div><div class="cols"><u></u><u></u><u></u></div></div>`;
+const chip=s=>`<span class="chip st-${s.st}">${ST[s.st]}</span>`;
+const more=`<span class="more">${svg('more',18)}</span>`;
+const search=`<div class="search">${svg('search',16)}Search websites</div>`;
+const ini=n=>`<span class="ini">${n.split(' ').map(x=>x[0]).join('')}</span>`;
+const people=(list)=>`<div class="ppl">${list.map(l=>`<div>${ini(l.n)}<div class="grow"><div class="b7 ell">${l.n}</div><div class="t12 l3 ell">${l.a} · ${SITES[l.s].name}</div></div><span class="t12 l3">${l.w}</span></div>`).join('')}</div>`;
+const head=(t,sub,act)=>`<div class="ph"><div><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="row">${act||''}</div></div>`;
+const count=`${SITES.length} websites · ${SITES.filter(s=>s.st=='live').length} live`;
+let sel=0;
+
+/* ───────── the ten layouts ───────── */
+const LAYOUTS=[
+{name:'Gallery',desc:'Visual card grid with a create tile up front.',cols:4,render:()=>`
+ ${head('Your Websites',count,search+btn('Create Website','block','plus'))}
+ <div class="filters"><span class="on">All</span><span>Agent Sites</span><span>Listing Pages</span><span>Landing Pages</span><span>Drafts</span></div>
+ <div class="g1">
+  <div class="card new" data-toast="This opens the site builder in the full product">${svg('plus',28)}<h3 style="color:inherit">Create Website</h3><div class="t12">Start from a template or a listing</div></div>
+  ${SITES.map(s=>`<div class="card">${thumb(s)}<div><div class="row"><h3 class="grow ell">${s.name}</h3>${more}</div><div class="t12 l3 ell">${s.type} · ${s.url}</div></div>
+   <div class="foot">${chip(s)}<span class="t12 l3">${num(s.visits)} visits</span><span class="crm crmtag">${svg('user',14)}${s.leads}</span></div></div>`).join('')}
+ </div>`},
+
+{name:'Ledger',desc:'Bold numbers on top, a dense sortable table below.',cols:null,render:()=>`
+ ${head('Websites','',search+btn('Create Website','block','plus'))}
+ <div class="card band">
+  <div><div class="eyebrow">Live Websites</div><div class="big">${SITES.filter(s=>s.st=='live').length}</div><div class="t12 l3">of ${SITES.length} total</div></div>
+  <div><div class="eyebrow">Visits · 30 Days</div><div class="big">${num(tot('visits'))}</div><div class="t12 l3">Up 18% from last month</div></div>
+  <div class="crm"><div class="eyebrow">Contacts Captured</div><div class="big" style="color:var(--accent-text)">${tot('leads')}</div><div class="t12 l3">Added to your database</div></div>
+  <div class="crm"><div class="eyebrow">In SmartPlans</div><div class="big">64</div><div class="t12 l3">Following up for you</div></div>
+ </div>
+ <div class="card l2"><table>
+  <tr><th>Website</th><th>Type</th><th>Status</th><th class="num">Visits</th><th class="num crm">Contacts</th><th class="crm">Routes To</th><th>Edited</th><th></th></tr>
+  ${SITES.map(s=>`<tr><td><div class="row" style="gap:var(--s3)">${thumb(s)}<div style="min-width:0"><div class="b7 ell">${s.name}</div><div class="t12 l3 ell">${s.url}</div></div></div></td>
+   <td>${s.type}</td><td>${chip(s)}</td><td class="num">${num(s.visits)}</td><td class="num crm b7">${s.leads}</td><td class="crm"><span class="crmtag">${svg('link',14)}${s.to}</span></td><td class="l3">${s.ed}</td><td>${more}</td></tr>`).join('')}
+ </table></div>`},
+
+{name:'Split',desc:'Pick a site on the left, see and act on it on the right.',cols:null,render:()=>{const s=SITES[sel];const ls=LEADS.filter(l=>l.s==sel);return `
+ ${head('Websites',count,btn('Create Website','block','plus'))}
+ <div class="split">
+  <div class="card list">
+   ${['Sites','Pages'].map((g,gi)=>`<div class="grp eyebrow">${g}</div>`+SITES.map((x,i)=>({x,i})).filter(o=>(/Site/.test(o.x.type))==(gi==0)).map(o=>`<div class="item${o.i==sel?' on':''}" data-sel="${o.i}">${thumb(o.x)}<div class="grow"><div class="b7 ell">${o.x.name}</div><div class="t12 l3 ell">${o.x.type} · ${ST[o.x.st]}</div></div></div>`).join('')).join('')}
+  </div>
+  <div class="card det">
+   <div class="row" style="align-items:flex-start;gap:var(--s4)"><div class="grow"><div class="eyebrow">${s.type}</div><h1>${s.name}</h1><div class="sub">${s.url} · Edited ${s.ed}</div></div>${chip(s)}</div>
+   <div style="max-width:560px">${thumb(s)}</div>
+   <div class="row">${btn(/Site/.test(s.type)?'Edit Site':'Edit Page')}${btn('View Live','bordered','ext','This opens the live website')}${btn('Share','link')}</div>
+   <div class="kpis"><div><div class="n">${num(s.visits)}</div><div class="t12 l3">Visits · 30 days</div></div><div class="crm"><div class="n">${s.leads}</div><div class="t12 l3">Contacts captured</div></div><div class="crm"><div class="n" style="font-size:var(--t16);line-height:1.800">${s.to}</div><div class="t12 l3">Routes to</div></div></div>
+   <div class="crm"><div class="row" style="justify-content:space-between"><h3>New Contacts From This ${/Site/.test(s.type)?'Site':'Page'}</h3>${btn('View in Contacts','link','','This opens Contacts filtered by this website')}</div>
+    ${ls.length?people(ls):`<div class="sub" style="padding-top:var(--s3)">No contacts yet. Share this page to start capturing leads.</div>`}</div>
+  </div>
+ </div>`}},
+
+{name:'Flagship',desc:'The agent site leads as a hero. Pages follow.',cols:4,render:()=>{const s=SITES[0];return `
+ <div class="card flag">
+  <div><div class="eyebrow">Your Agent Site</div><div class="name">${s.name}</div><div class="row">${chip(s)}<span class="sub">${s.url}</span></div>
+   <div class="nums"><div><b>${num(s.visits)}</b><span class="t12 l3">Visits · 30 days</span></div><div class="crm"><b style="color:var(--accent-text)">${s.leads}</b><span class="t12 l3">New contacts</span></div><div class="crm"><b>12</b><span class="t12 l3">Active listings shown</span></div></div>
+   <div class="row">${btn('Edit Site')}${btn('View Live','bordered','ext','This opens the live website')}</div>
+   <div class="crm crmtag" style="margin-top:var(--s4)">${svg('link',14)}New contacts go to ${s.to}</div></div>
+  ${thumb(s)}
+ </div>
+ ${head('Standalone Pages',`${SITES.length-1} pages`,btn('Create Page','bordered','plus'))}
+ <div class="g1">${SITES.slice(1).map(x=>`<div class="card">${thumb(x)}<div><h3 class="ell">${x.name}</h3><div class="t12 l3 ell">${x.type}</div></div><div class="foot">${chip(x)}<span class="crm crmtag">${svg('user',14)}${x.leads}</span></div></div>`).join('')}</div>`}},
+
+{name:'Command',desc:'Start by saying what to build. Command fills it from your CRM.',cols:null,render:()=>`
+ <div class="cmd"><h1>What Do You Want to Build?</h1>
+  <div class="prompt" data-pal="1"><span style="color:var(--accent-text);display:grid">${svg('spark',22)}</span><span class="grow">Describe a website or page, or pick a listing or contact tag</span><span class="kbd">⌘K</span></div>
+  <div class="sugs"><span data-pal="1">${svg('globe',14)}Agent site</span><span class="crm" data-pal="1">${svg('key',14)}Listing page for 1204 Elmwood Ave</span><span class="crm" data-pal="1">${svg('cal',14)}Open house page for Saturday</span><span class="crm" data-pal="1">${svg('user',14)}Landing page for Seller Leads</span><span data-pal="1">${svg('doc',14)}Blank page</span></div>
+ </div>
+ ${head('Recent Websites',count,btn('View All','link','','You are already seeing all websites'))}
+ <div class="two">${SITES.slice(0,8).map(s=>`<div class="line">${thumb(s)}<div class="grow"><div class="b7 ell">${s.name}</div><div class="t12 l3 ell">${s.type} · Edited ${s.ed}</div></div><span class="crm crmtag">${svg('user',14)}${s.leads}</span>${chip(s)}</div>`).join('')}</div>`},
+
+{name:'Board',desc:'Websites move left to right, from draft to live.',cols:null,render:()=>`
+ ${head('Websites',count,search+btn('Create Website','block','plus'))}
+ <div class="board">${['draft','sched','live','fix'].map(k=>{const L=SITES.filter(s=>s.st==k);return `<div class="colm"><header><h3>${ST[k]}</h3><span class="cnt">${L.length}</span></header>
+  ${L.map(s=>`<div class="card">${thumb(s)}<div class="b7 ell">${s.name}</div><div class="t12 l3 ell">${s.type} · Edited ${s.ed}</div>
+   ${k=='fix'?`<div class="crm crmtag" style="color:#A73B06">${svg('link',14)}Listing sold. Update this page</div>`:`<div class="row crm" style="justify-content:space-between"><span class="t12 l3">${num(s.visits)} visits</span><span class="crmtag">${svg('user',14)}${s.leads}</span></div>`}</div>`).join('')}
+  ${k=='draft'?`<div style="padding:var(--s1)">${btn('Create Website','link','plus')}</div>`:''}</div>`}).join('')}</div>`},
+
+{name:'Bento',desc:'A modular grid that mixes sites, numbers, and new contacts.',cols:null,render:()=>{const s=SITES[0];return `
+ ${head('Websites',count,search)}
+ <div class="bento">
+  <div class="card a"><div class="row"><div class="grow"><div class="eyebrow">Agent Site</div><h1>${s.name}</h1></div>${chip(s)}</div>${thumb(s)}<div class="row">${btn('Edit Site')}${btn('View Live','bordered','ext','This opens the live website')}<span class="grow"></span><span class="sub">${s.url}</span></div></div>
+  <div class="card mk" data-toast="This opens the site builder in the full product">${svg('plus',28)}<div><h3>Create Website</h3><div class="t12" style="opacity:.85">Template, listing, or blank</div></div></div>
+  <div class="card"><div class="eyebrow">Visits · 30 Days</div><div class="big">${num(tot('visits'))}</div><div class="t12 l3">Up 18% from last month</div></div>
+  <div class="card wide crm"><div class="row" style="justify-content:space-between"><h3>New Contacts From Your Websites</h3><span class="big" style="font-size:var(--t24);margin:0;color:var(--accent-text)">${tot('leads')}</span></div>${people(LEADS.slice(0,3))}</div>
+  ${SITES.slice(1).map(x=>`<div class="card">${thumb(x)}<div class="b7 ell">${x.name}</div><div class="row" style="justify-content:space-between"><span class="t12 l3 ell">${x.type}</span>${chip(x)}</div></div>`).join('')}
+ </div>`}},
+
+{name:'Index',desc:'Type-led and quiet. Hover a row to preview the site.',cols:null,render:()=>`<div class="idx">
+ ${head('Websites',count,btn('Create Website','block','plus'))}
+ <div>${SITES.map((s,i)=>`<div class="irow"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="nm ell">${s.name}</span><span class="l3 ell">${s.type}</span><span>${chip(s)}</span><span class="n">${num(s.visits)}<div class="t12 l3" style="font-weight:400">visits</div></span><span class="n crm" style="color:var(--accent-text)">${s.leads}<div class="t12 l3" style="font-weight:400">contacts</div></span>${thumb(s)}</div>`).join('')}</div></div>`},
+
+{name:'Funnel',desc:'CRM first. See which websites turn visits into contacts.',cols:null,render:()=>{const mx=Math.max(...SITES.map(s=>s.visits));return `
+ ${head('Websites','See how each website feeds your database',search+btn('Create Website','block','plus'))}
+ <div class="fun"><div class="left">${[...SITES].sort((a,b)=>b.leads-a.leads).map(s=>{const cv=s.visits?(s.leads/s.visits*100).toFixed(1):'0.0';return `<div class="card frow">${thumb(s)}
+   <div style="min-width:0"><div class="b7 ell">${s.name}</div><div class="t12 l3 ell">${s.type}</div><div style="margin-top:6px">${chip(s)}</div></div>
+   <div class="flow"><span class="b7">${num(s.visits)} visits</span><div class="bar"><i style="width:${s.visits/mx*100}%"></i></div><span class="crm b7" style="color:var(--accent-text)">${s.leads} contacts · ${cv}%</span>
+    <div class="dest crm crmtag">${svg('arrow',14)}${s.to}</div></div></div>`}).join('')}</div>
+  <div class="card right crm"><div class="eyebrow">This Week</div><h3 style="margin:4px 0 var(--s2)">New Contacts From Your Websites</h3>${people(LEADS)}<div style="margin-top:var(--s4)">${btn('Add All to a SmartPlan','bordered','','This adds these contacts to a SmartPlan')}</div></div>
+ </div>`}},
+
+{name:'Launchpad',desc:'Templates first. Existing sites sit below as compact rows.',cols:3,render:()=>`
+ ${head('Start Something New','Pick a starting point. Command fills in your details')}
+ <div class="tpl">${[['globe','Agent Site','Your brand, listings, and bio in one place','Uses your Command profile'],['key','Listing Page','One property, built to capture buyers','3 active listings ready'],['doc','Landing Page','One offer, one form, one goal','Send leads to any tag'],['cal','Open House Page','Sign-ins that go straight to Contacts','2 open houses this week']].map(t=>`<div class="card" data-toast="This opens the site builder in the full product"><div class="art">${svg(t[0],40)}</div><h3>${t[1]}</h3><div class="t12 l3">${t[2]}</div><div class="crm crmtag" style="margin-top:var(--s1)">${svg('link',14)}${t[3]}</div></div>`).join('')}</div>
+ ${head('Your Websites',count,search)}
+ <div class="g10">${SITES.map(s=>`<div class="card">${thumb(s)}<div class="grow"><div class="b7 ell">${s.name}</div><div class="t12 l3 ell">${s.type} · Edited ${s.ed}</div><div class="row" style="margin-top:6px">${chip(s)}<span class="crm crmtag">${svg('user',14)}${s.leads}</span></div></div>${more}</div>`).join('')}</div>`}
+];
+
+const shell=inner=>`
+ <div class="top"><div class="kw">kw</div><span class="app">command</span><span class="app dim">connect</span><span class="sp"></span>
+  <span class="kwiq">${svg('spark',20)}KWIQ</span><span class="ic">${svg('store')}</span><span class="ic">${svg('help')}</span><span class="ic">${svg('bell')}</span>
+  <span class="me"><span class="av">👑</span><span><b>Nina Royals</b><span>Royals Realtors</span></span></span></div>
+ <div class="rail">${['home','user','tasks','sliders','pin','link','mega','chart','edit','cal','layers'].map(n=>`<i class="${n=='mega'?'on':''}">${svg(n)}</i>`).join('')}</div>
+ <div class="applet"><div class="subnav"><h2>Marketing</h2>${['Dashboard','Paid Ads','Emails','Designs','Social Posts','Website','Direct Mail'].map(t=>`<a class="${t=='Website'?'on':''}">${t}</a>`).join('')}</div>
+ <div class="content">${inner}</div></div>`;
+
+/* ───────── state ───────── */
+const DEF={r:12,d:1,fs:1,cols:4,hw:800,surface:'line',accent:'#006C84',mode:'light',img:'color',crm:'on'};
+let S;try{S=JSON.parse(localStorage.getItem('kw-web-layouts'))}catch(e){}
+if(!Array.isArray(S)||S.length!=LAYOUTS.length)S=LAYOUTS.map(L=>({...DEF,cols:L.cols||4}));
+const save=()=>{try{localStorage.setItem('kw-web-layouts',JSON.stringify(S))}catch(e){}};
+let cur=0;
+function apply(el,s){
+ el.style.setProperty('--r',s.r+'px');el.style.setProperty('--d',s.d);el.style.setProperty('--fs',s.fs);
+ el.style.setProperty('--cols',s.cols);el.style.setProperty('--hw',s.hw);el.style.setProperty('--accent',s.accent);
+ el.dataset.surface=s.surface;el.dataset.mode=s.mode;el.dataset.img=s.img;el.dataset.crm=s.crm;
+}
+
+/* ───────── gallery ───────── */
+const gl=document.getElementById('gl');
+function drawGallery(){
+ gl.innerHTML=LAYOUTS.map((L,i)=>`<div class="gcard" role="button" tabindex="0" aria-label="Open layout ${i+1}, ${L.name}" data-open="${i}"><div class="mini"><div class="frame">${shell(L.render())}</div></div>
+  <div class="gmeta"><b>${String(i+1).padStart(2,'0')}</b><div><strong>${L.name}</strong><span>${L.desc}</span></div></div></div>`).join('');
+ gl.querySelectorAll('.frame').forEach((f,i)=>apply(f,S[i]));fit();
+}
+function fit(){gl.querySelectorAll('.mini').forEach(m=>m.style.setProperty('--k',m.clientWidth/1280))}
+new ResizeObserver(fit).observe(gl);
+
+/* ───────── detail ───────── */
+const frame=document.getElementById('frame');
+function draw(){const L=LAYOUTS[cur];frame.innerHTML=shell(L.render());apply(frame,S[cur]);
+ document.getElementById('ttl').innerHTML=`${String(cur+1).padStart(2,'0')} ${L.name}<small>${L.desc}</small>`;sync()}
+function open(i){cur=(i+LAYOUTS.length)%LAYOUTS.length;sel=0;document.body.classList.add('d');draw();history.replaceState(null,'','#'+(cur+1))}
+function back(){document.body.classList.remove('d');drawGallery();history.replaceState(null,'','#')}
+
+/* ───────── controls ───────── */
+const KN=[['r','Corner',0,24,2,v=>v+' px'],['d','Density',.7,1.3,.05,v=>Math.round(v*100)+'%'],['fs','Type',.85,1.2,.05,v=>Math.round(v*100)+'%'],['cols','Columns',2,5,1,v=>v]];
+const SG=[['hw','Heading Weight',[[400,'Regular'],[700,'Bold'],[800,'Extra']]],['surface','Surface',[['flat','Flat'],['line','Line'],['lift','Lift']]],
+ ['mode','Theme',[['light','Light'],['dark','Dark']]],['img','Previews',[['color','Color'],['mono','Mono']]],['crm','CRM Layer',[['on','On'],['off','Off']]]];
+const AC=[['#006C84','Command teal'],['#00897B','XDS teal'],['#0F5EAD','Blue'],['#6730B4','Purple']];
+document.getElementById('knobs').innerHTML=KN.map(([k,l,mn,mx])=>`<div class="kn" data-k="${k}"><div class="knob" tabindex="0" role="slider" aria-label="${l}" aria-valuemin="${mn}" aria-valuemax="${mx}"><div class="dial"></div></div><span class="lbl">${l}</span><output></output></div>`).join('');
+document.getElementById('segs').innerHTML=`<div class="ctl"><span class="lbl">Accent</span><div class="sw" data-k="accent">${AC.map(([c,n])=>`<button style="--c:${c}" data-v="${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>`+
+ SG.map(([k,l,o])=>`<div class="ctl"><span class="lbl">${l}</span><div class="seg" data-k="${k}">${o.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>`).join('');
+function sync(){const s=S[cur];
+ KN.forEach(([k,,mn,mx,,f])=>{const el=document.querySelector(`.kn[data-k=${k}]`);el.querySelector('.dial').style.setProperty('--a',(-135+270*(s[k]-mn)/(mx-mn))+'deg');
+  el.querySelector('output').textContent=f(s[k]);el.querySelector('.knob').setAttribute('aria-valuenow',s[k]);if(k=='cols')el.classList.toggle('off',LAYOUTS[cur].cols==null)});
+ document.querySelectorAll('.seg,.sw').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(s[g.dataset.k])==b.dataset.v)));
+}
+function set(k,v){S[cur][k]=v;apply(frame,S[cur]);sync();save()}
+KN.forEach(([k,,mn,mx,st])=>{const el=document.querySelector(`.kn[data-k=${k}] .knob`);
+ const snap=v=>+Math.min(mx,Math.max(mn,Math.round(v/st)*st)).toFixed(2);
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const y=e.clientY,x=e.clientX,v0=S[cur][k];
+  const mv=m=>set(k,snap(v0+((y-m.clientY)+(m.clientX-x))/130*(mx-mn)));
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',()=>el.removeEventListener('pointermove',mv),{once:true})});
+ el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();set(k,snap(S[cur][k]+d*st))}});
+ el.addEventListener('wheel',e=>{e.preventDefault();set(k,snap(S[cur][k]+(e.deltaY<0?st:-st)))},{passive:false});
+ el.addEventListener('dblclick',()=>set(k,k=='cols'?(LAYOUTS[cur].cols||4):DEF[k]));
+});
+document.getElementById('segs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const k=b.parentNode.dataset.k;set(k,k=='hw'?+b.dataset.v:b.dataset.v)});
+const $=id=>document.getElementById(id);
+$('prev').onclick=()=>open(cur-1);$('next').onclick=()=>open(cur+1);$('all').onclick=back;
+$('reset').onclick=()=>{S[cur]={...DEF,cols:LAYOUTS[cur].cols||4};apply(frame,S[cur]);sync();save();toast('Controls reset for this layout')};
+$('hide').onclick=()=>document.body.classList.add('hide');$('show').onclick=()=>document.body.classList.remove('hide');
+$('copy').onclick=()=>{const s=S[cur];const t=`/* ${LAYOUTS[cur].name} */\n--accent: ${s.accent};\n--radius: ${s.r}px;\n--density: ${s.d};\n--type-scale: ${s.fs};\n--heading-weight: ${s.hw};\n--columns: ${s.cols};\n/* surface: ${s.surface} · theme: ${s.mode} · previews: ${s.img} · crm layer: ${s.crm} */`;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Tokens copied'),()=>toast('Copy is blocked here. Open the file in a browser tab to copy'))};
+
+/* ───────── toast + palette ───────── */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+const pal=$('pal'),palin=$('palin');let pi=0,shown=CMDS;$('palic').innerHTML=svg('spark',22);
+function drawPal(){const q=palin.value.toLowerCase();shown=CMDS.filter(c=>c[1].toLowerCase().includes(q));pi=Math.min(pi,Math.max(0,shown.length-1));
+ $('pallist').innerHTML=shown.length?shown.map((c,i)=>`<li class="${i==pi?'on':''}" data-i="${i}">${svg(c[0],18)}<span>${c[1]}</span><small>${c[2]}</small></li>`).join(''):`<li>${svg('spark',18)}<span>Build “${palin.value}” with KWIQ</span><small>KWIQ</small></li>`}
+function openPal(){pal.classList.add('on');palin.value='';pi=0;drawPal();palin.focus()}
+function runPal(){const c=shown[pi];pal.classList.remove('on');toast(c?c[1]+' · runs in the full product':'KWIQ would build this for you')}
+palin.addEventListener('input',()=>{pi=0;drawPal()});
+pal.addEventListener('click',e=>{const li=e.target.closest('li');if(li){if(li.dataset.i)pi=+li.dataset.i;runPal()}else if(e.target==pal)pal.classList.remove('on')});
+
+/* ───────── global events ───────── */
+document.addEventListener('click',e=>{const t=e.target;let n;
+ if(n=t.closest('[data-open]'))return open(+n.dataset.open);
+ if(n=t.closest('[data-pal]'))return openPal();
+ if(n=t.closest('[data-sel]')){sel=+n.dataset.sel;const sc=frame.querySelector('.content').scrollTop;draw();frame.querySelector('.content').scrollTop=sc;return}
+ if(n=t.closest('[data-toast]'))return toast(n.dataset.toast);
+});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='k'){e.preventDefault();if(document.body.classList.contains('d'))openPal();return}
+ if(pal.classList.contains('on')){if(e.key=='Escape')pal.classList.remove('on');else if(e.key=='ArrowDown'){e.preventDefault();pi=Math.min(shown.length-1,pi+1);drawPal()}else if(e.key=='ArrowUp'){e.preventDefault();pi=Math.max(0,pi-1);drawPal()}else if(e.key=='Enter')runPal();return}
+ if(!document.body.classList.contains('d')){if(e.key=='Enter'&&e.target.dataset.open)open(+e.target.dataset.open);return}
+ if(e.key=='Escape')back();else if(e.key==']')open(cur+1);else if(e.key=='[')open(cur-1);
+});
+drawGallery();
+const h=parseInt(location.hash.slice(1));if(h>=1&&h<=LAYOUTS.length)open(h-1);
+</script>
+</body>
+</html>
